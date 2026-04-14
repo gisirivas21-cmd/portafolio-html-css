@@ -1,0 +1,291 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElectroTech - Tu Tienda de Electrónica</title>
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Iconos de Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- 1. Encabezado y Menú de Navegación (Bootstrap Navbar) -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold" href="#">ElectroTech</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="#inicio">Inicio</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#productos">Productos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contacto">Contacto</a>
+                        </li>
+                    </ul>
+                    <div class="d-flex align-items-center">
+                        <!-- Botón de Inicio de Sesión -->
+                        <button class="btn btn-outline-light me-2" type="button" data-bs-toggle="modal" data-bs-target="#loginModal" id="loginButton">
+                            <i class="bi bi-person-circle"></i> Iniciar Sesión
+                        </button>
+                        <!-- Indicador de Usuario Logueado (Inicialmente oculto) -->
+                        <span class="text-white me-2 d-none" id="userIndicator">
+                            <i class="bi bi-person-fill"></i> <span id="userNameDisplay"></span>
+                        </span>
+
+                        <!-- Botón del Carrito -->
+                        <button class="btn btn-warning position-relative" type="button" data-bs-toggle="modal" data-bs-target="#cartModal" onclick="renderCart()">
+                            <i class="bi bi-cart-fill"></i> Carrito
+                            <span class="cart-icon-badge" id="cartCount">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mt-5 pt-4">
+
+        <!-- 1. Carrusel de Imágenes (Bootstrap Carousel) -->
+        <section id="inicio" class="mb-5">
+            <div id="productCarousel" class="carousel slide rounded-3 overflow-hidden shadow-lg" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                    <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <!-- Laptop (intenta JPG, fallback a SVG si no existe) -->
+                        <img src="images/laptop.jpg" class="d-block w-100" alt="Laptop en oferta" onerror="this.onerror=null; this.src='images/laptop.svg';">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded-3">
+                            <h5 class="fw-bold">Nuevas Laptops Gaming</h5>
+                            <p>Velocidad y rendimiento sin límites.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <!-- Auriculares (intenta JPG, fallback a SVG si no existe) -->
+                        <img src="images/auriculares.jpg" class="d-block w-100" alt="Auriculares de alta fidelidad" onerror="this.onerror=null; this.src='images/auriculares.svg';">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded-3">
+                            <h5 class="fw-bold">Audio de Alta Fidelidad</h5>
+                            <p>Vive la experiencia de sonido total.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <!-- Smartwatch (intenta JPG, fallback a SVG si no existe) -->
+                        <img src="images/smartwatch.jpg" class="d-block w-100" alt="Smartwatch deportivo" onerror="this.onerror=null; this.src='images/smartwatch.svg';">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded-3">
+                            <h5 class="text-dark fw-bold">Smartwatches Deportivos</h5>
+                            <p class="text-dark">Monitorea tu salud con estilo.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <!-- Teclado (intenta JPG, fallback a SVG si no existe) -->
+                        <img src="images/teclado.jpg" class="d-block w-100" alt="Teclado mecánico RGB" onerror="this.onerror=null; this.src='images/teclado.svg';">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded-3">
+                            <h5 class="fw-bold">Teclados Mecánicos</h5>
+                            <p>Precision y retroiluminación personalizable.</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Anterior</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#productCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Siguiente</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. Sección de Productos -->
+        <section id="productos" class="mb-5 py-4">
+            <h2 class="text-center mb-4 fw-bold text-dark">Nuestros Productos Destacados</h2>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4" id="productsContainer">
+                <!-- Las tarjetas de productos se renderizarán aquí mediante JavaScript -->
+            </div>
+        </section>
+
+        <!-- Sección de Contacto (Placeholder) -->
+        <section id="contacto" class="py-5 bg-light rounded-3 shadow-sm mb-5">
+            <h2 class="text-center mb-4 fw-bold text-dark">Contáctanos</h2>
+            <p class="text-center text-muted">Para consultas y soporte, envíanos un correo a info@electrotech.com o visítanos en nuestra tienda física.</p>
+            <div class="text-center">
+                <a href="mailto:info@electrotech.com" class="btn btn-primary btn-lg"><i class="bi bi-envelope-fill"></i> Enviar Correo</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer py-3 text-center">
+        <div class="container">
+            <p class="mb-0">&copy; 2024 ElectroTech. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+
+    <!-- 4. Modal de Inicio de Sesión (Login) -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 shadow">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="loginModalLabel"><i class="bi bi-person-circle"></i> Iniciar Sesión</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div id="loginAlert" class="alert alert-danger d-none" role="alert"></div>
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="usernameInput" class="form-label">Nombre de Usuario</label>
+                            <input type="text" class="form-control rounded-pill" id="usernameInput" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="passwordInput" class="form-label">Contraseña</label>
+                            <input type="password" class="form-control rounded-pill" id="passwordInput" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-primary rounded-pill" onclick="handleLogin()">Acceder</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Modal del Carrito de Compras -->
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content rounded-4 shadow">
+                <div class="modal-header bg-warning text-dark">
+                    <h5 class="modal-title" id="cartModalLabel"><i class="bi bi-cart-check-fill"></i> Tu Carrito de Compras</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Contenido del carrito se renderiza aquí -->
+                    <div id="cartContent">
+                        <p class="text-center text-muted">El carrito está vacío.</p>
+                    </div>
+                </div>
+                <div class="modal-footer d-flex justify-content-between">
+                    <button type="button" class="btn btn-danger rounded-pill" onclick="clearCart()">
+                        <i class="bi bi-trash-fill"></i> Vaciar Carrito
+                    </button>
+                    <div class="text-end">
+                        <p class="fw-bold mb-1">Total: <span id="cartTotalDisplay" class="text-primary fs-5">$0.00</span></p>
+                        <!--<button type="button" class="btn btn-success rounded-pill" disabled> 
+                            <i class="bi bi-bag-check-fill"></i> Finalizar Compra
+                        </button> -->
+                        <button type="button" class="btn btn-success rounded-pill" id="checkoutButton" onclick="openPaymentModal()" disabled>
+                       <i class="bi bi-bag-check-fill"></i> Finalizar Compra
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+                  <!-- Modal de Métodos de Pago -->
+                   <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+                   <div class="modal-dialog">
+                   <div class="modal-content rounded-4 shadow">
+                   <div class="modal-header bg-success text-white">
+                   <h5 class="modal-title" id="paymentModalLabel"><i class="bi bi-credit-card-fill"></i> Métodos de Pago</h5>
+                   <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                  </div>
+                   <div class="modal-body">
+                    <form id="paymentForm">
+                   <div class="mb-3">
+                  <label class="form-label fw-bold">Selecciona un método</label>
+                  <select class="form-select" id="paymentMethod" required>
+                   <option value="">Selecciona...</option>
+                   <option value="tarjeta">💳 Tarjeta de Crédito/Débito</option>
+                   <option value="transferencia">🏦 Transferencia Bancaria</option>
+            </select>
+                <!-- Campos dinámicos (solo si elige tarjeta) -->
+<div id="cardFields" class="d-none">
+  <div class="mb-3">
+    <label for="cardNumber" class="form-label">Número de Tarjeta</label>
+    <input type="text" class="form-control" id="cardNumber" maxlength="16" placeholder="1234 5678 9012 3456">
+  </div>
+  <div class="row">
+    <div class="col">
+      <label for="cardExp" class="form-label">Expira</label>
+      <input type="text" class="form-control" id="cardExp" placeholder="MM/AA">
+    </div>
+    <div class="col">
+      <label for="cardCVV" class="form-label">CVV</label>
+      <input type="text" class="form-control" id="cardCVV" maxlength="3" placeholder="123">
+    </div>
+  </div>
+</div>
+
+<!-- Campos dinámicos (solo si elige transferencia bancaria) -->
+<div id="transferFields" class="d-none">
+  <div class="mb-3">
+    <label for="bankReference" class="form-label">Número de Referencia Bancaria</label>
+    <input type="text" class="form-control" id="bankReference" placeholder="Ej: 1234567890" required>
+  </div>
+  <div class="mb-3">
+    <label for="proofUpload" class="form-label">Comprobante de Transferencia (opcional)</label>
+    <div class="custom-file">
+      <input type="file" class="form-control" id="proofUpload" accept="image/*,application/pdf">
+      <label class="form-label" id="fileLabel" for="proofUpload">Selecciona un archivo</label>
+    </div>
+    <small class="text-muted">Opcional: Puedes subir una imagen o PDF del comprobante.</small>
+
+</div>
+
+
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn btn-success" onclick="processPayment()">Pagar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+       <!-- Modal de Comprobante -->
+ <div class="modal fade" id="receiptModal" tabindex="-1" aria-labelledby="receiptModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content rounded-4 shadow">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title" id="receiptModalLabel"><i class="bi bi-receipt"></i> Comprobante de Pago</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="receiptContent">
+        <!-- Se genera dinámicamente -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+ </div>
+
+
+
+    <!-- Bootstrap JS y dependencias -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <!-- Lógica de JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1124 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+:root {
+    --bg-primary: #0a0a0a;
+    --bg-secondary: #1a1a1a;
+    --bg-tertiary: #2d2d2d;
+    --accent-color: #ff6b00;
+    --text-primary: #ffffff;
+    --text-secondary: #cccccc;
+    --text-muted: #666666;
+    --border-color: #333333;
+    --gray-dark: #404040;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+}
+
+body.light-mode {
+    --bg-primary: #f8f9fa;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #e9ecef;
+    --accent-color: #007bff;
+    --text-primary: #212529;
+    --text-secondary: #495057;
+    --text-muted: #6c757d;
+    --border-color: #dee2e6;
+    --gray-dark: #adb5bd;
+}
+
+/* ===== BOTONES DE NAVEGACIÓN RÁPIDA ===== */
+.scroll-buttons {
+    position: fixed;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.scroll-btn {
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    position: relative;
+}
+
+.scroll-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.scroll-btn:active {
+    transform: scale(0.95);
+}
+
+/* Estilos para modo oscuro (por defecto) */
+.scroll-btn {
+    background-color: var(--bg-secondary);
+    color: var(--accent-color);
+    border: 2px solid var(--accent-color);
+}
+
+.scroll-btn:hover {
+    background-color: var(--accent-color);
+    color: #000000;
+}
+
+/* Estilos para modo claro */
+body.light-mode .scroll-btn {
+    background-color: var(--bg-secondary);
+    color: var(--accent-color);
+    border: 2px solid var(--accent-color);
+}
+
+body.light-mode .scroll-btn:hover {
+    background-color: var(--accent-color);
+    color: #ffffff;
+}
+
+/* Efecto de tooltip */
+.scroll-btn::after {
+    content: attr(title);
+    position: absolute;
+    left: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.scroll-btn:hover::after {
+    opacity: 1;
+}
+
+/* LOGO */
+.logo-img {
+    transition: all 0.3s ease;
+}
+
+.logo-img:hover {
+    transform: scale(1.05);
+}
+
+/* WHATSAPP FLOTANTE */
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 25px;
+    right: 25px;
+    background-color: #25d366;
+    color: #FFF;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    animation: pulse-whatsapp 2s infinite;
+}
+
+.whatsapp-float:hover {
+    background-color: #128C7E;
+    transform: scale(1.1);
+    box-shadow: 0 6px 25px rgba(37, 211, 102, 0.6);
+}
+
+.whatsapp-float i {
+    margin: 0;
+}
+
+@keyframes pulse-whatsapp {
+    0% {
+        box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+    }
+    50% {
+        box-shadow: 0 4px 25px rgba(37, 211, 102, 0.8);
+    }
+    100% {
+        box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+    }
+}
+
+/* Barra Superior - PARA MODO CLARO */
+.top-bar {
+    background-color: var(--bg-secondary) !important;
+    border-bottom: 2px solid var(--accent-color);
+    padding: 8px 0;
+}
+
+.navbar-brand {
+    color: var(--accent-color) !important;
+    font-size: 1.8rem !important;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.search-bar .form-control {
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    border-radius: 20px;
+    padding: 8px 15px;
+}
+
+.search-bar .form-control::placeholder {
+    color: var(--text-muted);
+}
+
+.search-bar .form-control:focus {
+    background-color: var(--bg-tertiary);
+    border-color: var(--accent-color);
+    color: var(--text-primary);
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+body.light-mode .search-bar .form-control:focus {
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.search-bar .btn-outline-light {
+    border: 1px solid var(--accent-color);
+    color: var(--accent-color);
+    border-radius: 20px;
+    padding: 8px 15px;
+}
+
+.search-bar .btn-outline-light:hover {
+    background-color: var(--accent-color);
+    color: #000;
+}
+
+body.light-mode .search-bar .btn-outline-light:hover {
+    color: #fff;
+}
+
+/* Botón modo oscuro/claro  */
+#themeToggle {
+    border: 1px solid var(--accent-color);
+    color: var(--accent-color);
+    border-radius: 20px;
+    padding: 8px 12px;
+}
+
+#themeToggle:hover {
+    background-color: var(--accent-color);
+    color: #000;
+}
+
+body.light-mode #themeToggle:hover {
+    color: #fff;
+}
+
+/* NAVBAR */
+.navbar-custom {
+    background-color: #000000 !important;
+    box-shadow: 0 4px 12px rgba(255, 107, 0, 0.3);
+    padding: 0.5rem 0;
+}
+
+body.light-mode .navbar-custom {
+    background-color: #000000 !important;
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+/* Enlaces de navegación - INICIO SIEMPRE BLANCO */
+.navbar-nav .nav-link {
+    color: #ffffff !important;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+    border-radius: 5px;
+}
+
+/* EL BOTÓN INICIO SIEMPRE BLANCO - SIN CAMBIOS DE COLOR */
+#inicioLink {
+    color: #ffffff !important;
+}
+
+#inicioLink:hover {
+    color: var(--accent-color) !important;
+    background-color: rgba(255, 107, 0, 0.1);
+}
+
+body.light-mode #inicioLink:hover {
+    background-color: rgba(0, 123, 255, 0.1);
+}
+
+/* CONTACTO se comporta normal */
+#contactoLink:hover {
+    color: var(--accent-color) !important;
+    background-color: rgba(255, 107, 0, 0.1);
+}
+
+body.light-mode #contactoLink:hover {
+    background-color: rgba(0, 123, 255, 0.1);
+}
+
+/* DROPDOWN CATEGORÍAS*/
+/* El dropdown toggle (botón Categorías) debe cambiar de color al hover */
+.navbar-nav .nav-link.dropdown-toggle {
+    color: #ffffff !important;
+}
+
+.navbar-nav .nav-link.dropdown-toggle:hover {
+    color: var(--accent-color) !important;
+    background-color: rgba(255, 107, 0, 0.1);
+}
+
+body.light-mode .navbar-nav .nav-link.dropdown-toggle:hover {
+    color: var(--accent-color) !important;
+    background-color: rgba(0, 123, 255, 0.1);
+}
+
+/* ELIMINAR COMPLETAMENTE LA CLASE ACTIVE */
+.navbar-nav .nav-link.active {
+    color: #ffffff !important;
+    background-color: transparent !important;
+    font-weight: 600;
+}
+
+/* Botón de login */
+.btn-outline-custom {
+    border: 2px solid var(--accent-color);
+    color: var(--accent-color);
+    font-weight: 600;
+    border-radius: 20px;
+    padding: 8px 16px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-custom:hover {
+    background-color: var(--accent-color);
+    color: #000000;
+    transform: scale(1.05);
+}
+
+body.light-mode .btn-outline-custom:hover {
+    color: #ffffff;
+}
+
+/* Botón de logout */
+.btn-logout {
+    border: 2px solid #dc3545;
+    color: #dc3545;
+    font-weight: 600;
+    border-radius: 20px;
+    padding: 8px 16px;
+    transition: all 0.3s ease;
+    background-color: transparent;
+}
+
+.btn-logout:hover {
+    background-color: #dc3545;
+    color: #ffffff;
+    transform: scale(1.05);
+}
+
+/* Indicador de usuario */
+.user-indicator {
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+/* BARRA DE CATEGORÍAS*/
+.categories-bar.bg-gray-dark {
+    background-color: #404040 !important;
+    border-bottom: 2px solid var(--accent-color) !important;
+    padding: 12px 0;
+}
+
+body.light-mode .categories-bar.bg-gray-dark {
+    background-color: #6c757d !important;
+    border-bottom: 2px solid var(--accent-color) !important;
+}
+
+/* BORDES BLANCOS */
+.categories-bar {
+    border-bottom: 2px solid var(--accent-color) !important;
+}
+
+/* Eliminar bordes blancos de Bootstrap */
+.border-bottom {
+    border-bottom-color: var(--accent-color) !important;
+}
+
+/* Clase personalizada para el borde */
+.custom-border-bottom {
+    border-bottom: 2px solid var(--accent-color) !important;
+}
+
+/* Enlaces de categorías  */
+.category-link {
+    color: #ffffff !important;
+    font-weight: 600;
+    padding: 8px 16px;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.category-link:hover {
+    color: var(--accent-color) !important;
+    background-color: rgba(255, 107, 0, 0.15);
+    text-decoration: none;
+    transform: translateY(-2px);
+}
+
+body.light-mode .category-link:hover {
+    background-color: rgba(0, 123, 255, 0.15);
+}
+
+.categories-bar .text-light {
+    color: #cccccc !important;
+    font-weight: bold;
+}
+
+body.light-mode .categories-bar .text-light {
+    color: #e9ecef !important;
+}
+
+/* CARRUSEL CORREGIDO - CONTROLES VISIBLES  */
+.carousel-custom {
+    border: 3px solid var(--accent-color);
+    border-radius: 15px;
+    overflow: hidden;
+    height: 400px;
+    position: relative;
+}
+
+.carousel-inner {
+    height: 100%;
+}
+
+.carousel-item {
+    height: 100%;
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* CONTROLES DEL CARRUSEL */
+.carousel-control-prev,
+.carousel-control-next {
+    background: rgba(255, 107, 0, 0.9) !important;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0 20px;
+    border: 3px solid white;
+    opacity: 1 !important;
+    transition: all 0.3s ease;
+}
+
+body.light-mode .carousel-control-prev,
+body.light-mode .carousel-control-next {
+    background: rgba(0, 123, 255, 0.9) !important;
+}
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+    background: rgba(255, 107, 0, 1) !important;
+    transform: translateY(-50%) scale(1.1);
+}
+
+body.light-mode .carousel-control-prev:hover,
+body.light-mode .carousel-control-next:hover {
+    background: rgba(0, 123, 255, 1) !important;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-size: 30px 30px !important;
+    width: 30px !important;
+    height: 30px !important;
+    filter: brightness(0) invert(1) !important;
+}
+
+/* Indicadores del carrusel */
+.carousel-indicators button {
+    background-color: #cccccc;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin: 0 5px;
+}
+
+.carousel-indicators button.active {
+    background-color: var(--accent-color);
+    transform: scale(1.2);
+}
+
+/* Textos del carrusel */
+.carousel-caption {
+    background: rgba(0, 0, 0, 0.8) !important;
+    border: 2px solid var(--accent-color);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.carousel-caption h5 {
+    color: #ffffff !important;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.carousel-caption p {
+    color: #ffffff !important;
+    font-size: 1.1rem;
+}
+
+/* Dropdown */
+.dropdown-menu {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.dropdown-item {
+    color: var(--text-primary);
+}
+
+.dropdown-item:hover {
+    background-color: var(--accent-color);
+    color: #000000;
+}
+
+/* Secciones de productos */
+.text-accent {
+    color: var(--accent-color) !important;
+}
+
+/*  SECCIÓN DESARROLLADORES  */
+#desarrolladores {
+    background: var(--bg-secondary);
+    border-radius: 15px;
+    padding: 3rem 0;
+}
+
+.developer-avatar {
+    width: 150px;
+    height: 150px;
+    border: 4px solid var(--accent-color);
+    border-radius: 50%;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(255, 107, 0, 0.3);
+}
+
+.developer-avatar:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 30px rgba(255, 107, 0, 0.5);
+}
+
+.developer-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#desarrolladores h4 {
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+}
+
+#desarrolladores .text-muted {
+    color: var(--text-secondary) !important;
+    font-weight: 600;
+}
+
+/* Badge de oferta */
+.offer-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: linear-gradient(135deg, #ff0000, var(--accent-color));
+    color: white;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(255, 0, 0, 0.3);
+}
+
+body.light-mode .offer-badge {
+    background: linear-gradient(135deg, #ff0000, var(--accent-color));
+}
+
+.price-original {
+    text-decoration: line-through;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-right: 8px;
+}
+
+.price-offer {
+    color: #ff0000;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* Tarjetas de Productos */
+.product-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    color: var(--text-primary);
+    position: relative;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(255, 107, 0, 0.3);
+    border-color: var(--accent-color);
+}
+
+body.light-mode .product-card:hover {
+    box-shadow: 0 15px 30px rgba(0, 123, 255, 0.3);
+}
+
+.card-title {
+    color: var(--accent-color) !important;
+}
+
+.card-text {
+    color: var(--text-secondary) !important;
+}
+
+.btn-add-cart {
+    background: linear-gradient(135deg, var(--accent-color) 0%, #ff8c00 100%);
+    border: none;
+    color: #000000;
+    font-weight: 600;
+    padding: 10px 20px;
+    transition: all 0.3s ease;
+}
+
+body.light-mode .btn-add-cart {
+    background: linear-gradient(135deg, var(--accent-color) 0%, #0056b3 100%);
+    color: #ffffff;
+}
+
+.btn-add-cart:hover {
+    background: linear-gradient(135deg, #ff8c00 0%, #ffa500 100%);
+    transform: scale(1.05);
+    color: #000000;
+}
+
+body.light-mode .btn-add-cart:hover {
+    background: linear-gradient(135deg, #0056b3 0%, #007bff 100%);
+    color: #ffffff;
+}
+
+/* Sección de Contacto */
+#contacto {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+#contacto h2 {
+    color: var(--accent-color) !important;
+}
+
+#contacto .text-muted {
+    color: var(--text-secondary) !important;
+}
+
+/* Botones generales */
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent-color) 0%, #ff8c00 100%);
+    border: none;
+    color: #000000;
+    font-weight: 600;
+}
+
+body.light-mode .btn-primary {
+    background: linear-gradient(135deg, var(--accent-color) 0%, #0056b3 100%);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #ff8c00 0%, #ffa500 100%);
+    color: #000000;
+}
+
+body.light-mode .btn-primary:hover {
+    background: linear-gradient(135deg, #0056b3 0%, #007bff 100%);
+    color: #ffffff;
+}
+
+/* Badge del carrito */
+.cart-icon-badge {
+    background: #ff0000;
+    color: white;
+    font-weight: bold;
+    border: 2px solid #000000;
+}
+
+/* Footer  */
+.footer {
+    background-color: var(--bg-secondary);
+    color: var(--text-muted);
+    border-top: 2px solid var(--accent-color);
+}
+
+/* ESTILOS PARA LOS NUEVOS MODALES */
+
+/* Modales */
+.modal-content {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-tertiary);
+}
+
+.btn-close {
+    filter: invert(1);
+}
+
+body.light-mode .btn-close {
+    filter: invert(0);
+}
+
+/* Modal de Registro */
+#registerModal .modal-header {
+    background: linear-gradient(135deg, #198754, #20c997);
+}
+
+/* Modal de Pago */
+#paymentModal .modal-header {
+    background: linear-gradient(135deg, #0dcaf0, #0d6efd);
+}
+
+/* Modal de Registro Prompt */
+#registerPromptModal .modal-header {
+    background: linear-gradient(135deg, #ffc107, #fd7e14);
+}
+
+/* Modal de Éxito */
+#successModal .modal-header {
+    background: linear-gradient(135deg, #198754, #20c997);
+}
+
+/* Formularios */
+.form-control {
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    background-color: var(--bg-tertiary);
+    border-color: var(--accent-color);
+    color: var(--text-primary);
+    box-shadow: 0 0 0 0.2rem rgba(255, 107, 0, 0.25);
+}
+
+body.light-mode .form-control:focus {
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Placeholders visibles en ambos modos */
+.form-control::placeholder {
+    color: var(--text-muted) !important;
+    opacity: 1;
+}
+
+.form-control::-webkit-input-placeholder {
+    color: var(--text-muted) !important;
+}
+
+.form-control::-moz-placeholder {
+    color: var(--text-muted) !important;
+}
+
+.form-control:-ms-input-placeholder {
+    color: var(--text-muted) !important;
+}
+
+.form-control:-moz-placeholder {
+    color: var(--text-muted) !important;
+}
+
+.form-label {
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+/* Checkboxes y radios personalizados */
+.form-check-input {
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+}
+
+.form-check-input:checked {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.form-check-label {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* Cards dentro de modales */
+.modal-body .card {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+.modal-body .card-header {
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+/* Alertas personalizadas */
+.alert {
+    border: 1px solid var(--border-color);
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+.alert-info {
+    background: rgba(13, 202, 240, 0.1);
+    border-color: #0dcaf0;
+}
+
+.alert-info .bi-info-circle {
+    color: #0dcaf0;
+}
+
+/* Botones de pago */
+.btn-success {
+    background: linear-gradient(135deg, #198754, #20c997);
+    border: none;
+    color: white;
+    font-weight: 600;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #157347, #1aa179);
+    color: white;
+}
+
+.btn-info {
+    background: linear-gradient(135deg, #0dcaf0, #0d6efd);
+    border: none;
+    color: white;
+    font-weight: 600;
+}
+
+.btn-info:hover {
+    background: linear-gradient(135deg, #0bacd0, #0b5ed7);
+    color: white;
+}
+
+/* Enlaces en modales */
+.modal-body a {
+    color: var(--accent-color);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.modal-body a:hover {
+    color: var(--accent-color);
+    text-decoration: underline;
+}
+
+/* Iconos en modales */
+.modal-title .bi {
+    margin-right: 8px;
+}
+
+/* Campos de pago específicos */
+#cardFields,
+#transferFields {
+    transition: all 0.3s ease;
+}
+
+/* Textos generales */
+.text-dark {
+    color: var(--text-primary) !important;
+}
+
+.bg-light {
+    background-color: var(--bg-secondary) !important;
+}
+
+/*  CLASES PERSONALIZADAS PARA TEXTO VISIBLE EN AMBOS MODOS*/
+.text-custom-muted {
+    color: var(--text-secondary) !important;
+}
+
+.text-custom-secondary {
+    color: var(--text-secondary) !important;
+}
+
+/*  ESTILOS ESPECÍFICOS PARA EL CARRITO EN MODO OSCURO  */
+.cart-modal-body {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+}
+
+.cart-item {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.cart-empty-message {
+    color: var(--text-muted) !important;
+}
+
+/* Estilos específicos para modo oscuro del carrito */
+body:not(.light-mode) .cart-modal-body {
+    background-color: #1F2937 !important;
+}
+
+body:not(.light-mode) .cart-item {
+    background-color: #374151 !important;
+    color: #FFFFFF !important;
+    border-color: #4B5563 !important;
+}
+
+body:not(.light-mode) .cart-empty-message {
+    color: #9CA3AF !important;
+}
+
+/* Estilos específicos para modo claro del carrito */
+body.light-mode .cart-modal-body {
+    background-color: #FFFFFF !important;
+    color: #212529 !important;
+}
+
+body.light-mode .cart-item {
+    background-color: #F8F9FA !important;
+    color: #212529 !important;
+    border-color: #DEE2E6 !important;
+}
+
+body.light-mode .cart-empty-message {
+    color: #6C757D !important;
+}
+
+/* ANIMACIONES Y TRANSICIONES*/
+.modal.fade .modal-dialog {
+    transition: transform 0.3s ease-out;
+}
+
+.btn {
+    transition: all 0.3s ease;
+}
+
+.form-control {
+    transition: all 0.3s ease;
+}
+
+/*  RESPONSIVE  */
+@media (max-width: 768px) {
+    .carousel-custom {
+        height: 300px;
+    }
+    
+    .carousel-control-prev,
+    .carousel-control-next {
+        width: 50px;
+        height: 50px;
+        margin: 0 15px;
+    }
+    
+    .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        right: 20px;
+        font-size: 25px;
+    }
+    
+    .developer-avatar {
+        width: 120px;
+        height: 120px;
+    }
+    
+    /* Botones de navegación responsive */
+    .scroll-buttons {
+        left: 10px;
+    }
+    
+    .scroll-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 1.1rem;
+    }
+    
+    .scroll-btn::after {
+        display: none;
+    }
+    
+    /* Modales responsive */
+    .modal-dialog {
+        margin: 0.5rem;
+    }
+    
+    .modal-content {
+        border-radius: 0.5rem;
+    }
+    
+    /* OCULTAR BARRA DE CATEGORÍAS EN MÓVILES */
+    .categories-bar {
+        display: none !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .carousel-custom {
+        height: 250px;
+    }
+    
+    .carousel-control-prev,
+    .carousel-control-next {
+        width: 40px;
+        height: 40px;
+        margin: 0 10px;
+    }
+    
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon {
+        background-size: 20px 20px !important;
+    }
+    
+    .modal-content {
+        margin: 0;
+        height: 100vh;
+        border-radius: 0;
+    }
+    
+    .categories-bar .d-flex {
+        flex-direction: column;
+        gap: 10px !important;
+    }
+    
+    .categories-bar .text-light {
+        display: none;
+    }
+    
+    .top-bar .row {
+        text-align: center;
+    }
+    
+    .top-bar .col-md-8 {
+        justify-content: center !important;
+        margin-top: 10px;
+    }
+    
+    .navbar-nav .nav-link {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.9rem;
+    }
+    
+    .category-link {
+        padding: 6px 12px;
+        font-size: 0.9rem;
+    }
+    
+    .whatsapp-float {
+        width: 45px;
+        height: 45px;
+        bottom: 15px;
+        right: 15px;
+        font-size: 22px;
+    }
+    
+    .developer-avatar {
+        width: 100px;
+        height: 100px;
+    }
+    
+    #desarrolladores {
+        padding: 2rem 0;
+    }
+    
+    /* Botones de navegación responsive móvil */
+    .scroll-buttons {
+        left: 5px;
+    }
+    
+    .scroll-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+    
+    .scroll-btn::after {
+        display: none;
+    }
+    
+    /* Modales móviles */
+    .modal-body {
+        padding: 1rem;
+    }
+    
+    .modal-footer {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .modal-footer .btn {
+        width: 100%;
+    }
+    
+    /* Campos de formulario móviles */
+    .form-control {
+        font-size: 16px;
+    }
+    
+    /* OCULTAR BARRA DE CATEGORÍAS EN MÓVILES */
+    .categories-bar {
+        display: none !important;
+    }
+}

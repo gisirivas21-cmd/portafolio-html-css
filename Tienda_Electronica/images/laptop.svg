@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
+  <rect width="1200" height="600" fill="#007bff" rx="20"/>
+  <rect x="80" y="80" width="1040" height="360" fill="#ffffff" rx="12"/>
+  <rect x="160" y="150" width="880" height="220" fill="#e9eefb" rx="8"/>
+  <rect x="420" y="420" width="360" height="40" fill="#343a40" rx="8"/>
+  <rect x="0" y="480" width="1200" height="40" fill="#2c3a48"/>
+  <text x="600" y="360" font-family="Arial, Helvetica, sans-serif" font-size="48" fill="#6c757d" text-anchor="middle">Laptop</text>
+</svg>

@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TucuGaming Hardware - Tu Tienda de Componentes Gaming</title>
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Iconos de Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .dark-mode .cart-item {
+            background-color: #374151 !important;
+            color: #ffffff !important;
+            border-color: #4B5563 !important;
+        }
+        
+        .dark-mode .cart-modal-body {
+            background-color: #1F2937 !important;
+            color: #ffffff !important;
+        }
+        
+        .dark-mode .cart-empty-message {
+            color: #9CA3AF !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Icono de WhatsApp Flotante -->
+    <a href="https://wa.me/5493811234567" class="whatsapp-float" target="_blank" title="Chatear por WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <!-- Botones de Navegación Rápida -->
+    <div class="scroll-buttons">
+        <button class="scroll-btn scroll-top-btn" id="scrollTopBtn" title="Ir al inicio de la página">
+            <i class="bi bi-chevron-up"></i>
+        </button>
+        <button class="scroll-btn scroll-bottom-btn" id="scrollBottomBtn" title="Ir al final de la página">
+            <i class="bi bi-chevron-down"></i>
+        </button>
+    </div>
+
+    <!--Menú de Navegación (Bootstrap Navbar) -->
+    <header>
+        <!-- Barra Superior -->
+        <div class="top-bar bg-dark py-2">
+            <div class="container-fluid">
+                <div class="row align-items-center">
+                    <div class="col-md-4">
+                        <a class="navbar-brand fw-bold fs-3 text-warning d-flex align-items-center" href="#">
+                            <img src="images/logo/logo-tucugaming.png" alt="TucuGaming Hardware" class="logo-img me-2" width="200" height="60">
+                        </a>
+                    </div>
+                    <div class="col-md-8 d-flex justify-content-end align-items-center">
+                        <!-- Barra de Búsqueda -->
+                        <div class="search-bar me-3">
+                            <div class="input-group">
+                                <input type="text" class="form-control form-control-sm rounded-pill" placeholder="Buscar productos..." id="searchInput">
+                                <button class="btn btn-outline-light rounded-pill ms-1" type="button" id="searchButton">
+                                    <i class="bi bi-search"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Modo Oscuro/Claro -->
+                        <button class="btn btn-outline-light btn-sm me-2" id="themeToggle">
+                             <i class="bi bi-moon"></i>
+                         </button>
+                        <!-- Carrito -->
+                        <button class="btn btn-warning position-relative btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#cartModal" onclick="renderCart()">
+                            <i class="bi bi-cart-fill"></i>
+                            <span class="cart-icon-badge" id="cartCount">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Barra de Navegación Principal -->
+        <nav class="navbar navbar-expand-lg navbar-custom">
+            <div class="container-fluid">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-list"></i> Categorías
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#" onclick="filterByCategory('ofertas')">Ofertas</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#" onclick="filterByCategory('computadoras')">Computadoras Armadas</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="filterByCategory('placas')">Placas de Video</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="filterByCategory('procesadores')">Microprocesadores</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="filterByCategory('gabinetes')">Gabinetes</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="filterByCategory('motherboards')">Motherboards</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#" onclick="filterByCategory('monitores')">Monitores</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="filterByCategory('ram')">Memorias RAM</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="filterByCategory('fuentes')">Fuentes de Poder</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#inicio" id="inicioLink">Inicio</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contacto" id="contactoLink">Contacto</a>
+                        </li>
+                    </ul>
+                    <div class="d-flex align-items-center">
+                        <!-- Botón de Inicio de Sesión -->
+                        <button class="btn btn-outline-custom me-2" type="button" data-bs-toggle="modal" data-bs-target="#loginModal" id="loginButton">
+                            <i class="bi bi-person-circle"></i> Iniciar Sesión
+                        </button>
+                        <!-- Botón de Cerrar Sesión (Inicialmente oculto) -->
+                        <button class="btn btn-logout me-2 d-none" type="button" id="logoutButton" onclick="handleLogout()">
+                            <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+                        </button>
+                        <!-- Indicador de Usuario Logueado (Inicialmente oculto) -->
+                        <span class="user-indicator me-2 d-none" id="userIndicator">
+                            <i class="bi bi-person-fill"></i> <span id="userNameDisplay"></span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Barra de Categorías-->
+        <div class="categories-bar bg-gray-dark py-2 custom-border-bottom">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col">
+                        <div class="d-flex flex-wrap justify-content-center gap-3">
+                            <a href="#" class="category-link text-white text-decoration-none fw-semibold" onclick="filterByCategory('ofertas')">Ofertas</a>
+                            <span class="text-light">|</span>
+                            <a href="#" class="category-link text-white text-decoration-none fw-semibold" onclick="filterByCategory('computadoras')">Computadoras Armadas</a>
+                            <span class="text-light">|</span>
+                            <a href="#" class="category-link text-white text-decoration-none fw-semibold" onclick="filterByCategory('placas')">Placas de Video</a>
+                            <span class="text-light">|</span>
+                            <a href="#" class="category-link text-white text-decoration-none fw-semibold" onclick="filterByCategory('procesadores')">Microprocesadores</a>
+                            <span class="text-light">|</span>
+                            <a href="#" class="category-link text-white text-decoration-none fw-semibold" onclick="filterByCategory('gabinetes')">Gabinetes</a>
+                            <span class="text-light">|</span>
+                            <a href="#" class="category-link text-white text-decoration-none fw-semibold" onclick="filterByCategory('motherboards')">Motherboards</a>
+                            <span class="text-light">|</span>
+                            <a href="#" class="category-link text-white text-decoration-none fw-semibold" onclick="filterByCategory('monitores')">Monitores</a>
+                            <span class="text-light">|</span>
+                            <a href="#" class="category-link text-white text-decoration-none fw-semibold" onclick="filterByCategory('ram')">Memorias RAM</a>
+                            <span class="text-light">|</span>
+                            <a href="#" class="category-link text-white text-decoration-none fw-semibold" onclick="filterByCategory('fuentes')">Fuentes de Poder</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mt-4">
+
+        <!-- 1. Carrusel de Imágenes (Bootstrap Carousel) -->
+        <section id="inicio" class="mb-5">
+            <div id="productCarousel" class="carousel slide carousel-custom rounded-3 overflow-hidden shadow-lg" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                    <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <!-- Imagen 1:  -->
+                        <img src="images/carousel/Carousel-1.jpg" class="d-block w-100" alt="Servicio de envíos y atención TucuGaming" onerror="this.onerror=null; this.src='images/placeholder.svg';">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded-3">
+                            <h5 class="fw-bold text-white">🚚 Envíos a Todo el País</h5>
+                            <p class="text-white">Atención online 24/7 • Soporte técnico especializado • Garantía en todos los productos</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <!-- Imagen 2:  -->
+                        <img src="images/carousel/Carousel-2.jpg" class="d-block w-100" alt="Productos MSI para armar tu PC" onerror="this.onerror=null; this.src='images/placeholder.svg';">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded-3">
+                            <h5 class="fw-bold text-white">🎮 Arma tu PC Soñada</h5>
+                            <p class="text-white">Encuentra los mejores componentes MSI • Placas, motherboards y gabinetes gaming • Calidad garantizada</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <!-- Imagen 3:  -->
+                        <img src="images/carousel/Carousel-3.jpg" class="d-block w-100" alt="Productos ASUS de alta calidad" onerror="this.onerror=null; this.src='images/placeholder.svg';">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded-3">
+                            <h5 class="fw-bold text-white">⭐ Calidad ASUS Premium</h5>
+                            <p class="text-white">Motherboards y componentes de máxima calidad • Durabilidad y rendimiento comprobado • Tecnología de vanguardia</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <!-- Imagen 4: -->
+                        <img src="images/carousel/Carousel-4.jpg" class="d-block w-100" alt="Productos AMD para gaming" onerror="this.onerror=null; this.src='images/placeholder.svg';">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded-3">
+                            <h5 class="fw-bold text-white">⚡ AMD - Potencia para Gaming</h5>
+                            <p class="text-white">Procesadores y placas AMD de alto rendimiento • La mejor elección para gamers • Eficiencia y potencia incomparables</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Anterior</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#productCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Siguiente</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Sección de Ofertas -->
+        <section id="ofertas" class="mb-5 py-4">
+            <h2 class="text-center mb-4 fw-bold text-accent">🔥 Ofertas Especiales</h2>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4" id="productsContainer">
+                <!-- Las tarjetas de productos se renderizarán aquí mediante JavaScript -->
+            </div>
+        </section>
+
+        <!--  Sección de Productos Regulares -->
+        <section id="productos-regulares" class="mb-5 py-4">
+            <h2 class="text-center mb-4 fw-bold text-accent">💻 Todos los Productos</h2>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4" id="regularProductsContainer">
+                <!-- Los productos regulares se renderizarán aquí mediante JavaScript -->
+            </div>
+        </section>
+
+        <!-- Sección de Contacto -->
+        <section id="contacto" class="py-5 bg-light rounded-3 shadow-sm mb-5">
+            <h2 class="text-center mb-4 fw-bold text-dark">Contáctanos</h2>
+            <p class="text-center text-muted mb-3">
+                Para consultas y soporte, envíanos un correo a info@tucugaming.com o visítanos en nuestra tienda física.
+                <a href="https://www.google.com/maps/place/Universidad+Tecnol%C3%B3gica+Nacional+-+Facultad+Regional+Tucum%C3%A1n/@-26.817092,-65.1986388,17.71z/data=!4m6!3m5!1s0x94225c23b7b6e863:0x976c9adc5013942c!8m2!3d-26.8171!4d-65.1985333!16s%2Fm%2F09v95vv?entry=ttu&g_ep=EgoyMDI5MTExMi4wIKXMDSoASAFQAw%3D%3D" 
+                   target="_blank" class="text-primary text-decoration-none fw-semibold"> De click aquí</a> para ver la ubicación.
+            </p>
+            <div class="text-center">
+                <a href="mailto:info@tucugaming.com" class="btn btn-primary btn-lg"><i class="bi bi-envelope-fill"></i> Enviar Correo</a>
+            </div>
+        </section>
+
+        <!-- Sección de Desarrolladores -->
+        <section id="desarrolladores" class="py-5 mb-5">
+            <div class="container">
+                <h2 class="text-center mb-5 fw-bold text-accent">👨‍💻 Nuestro Equipo de Desarrollo</h2>
+                <div class="row justify-content-center">
+                    <!-- Desarrollador 1 -->
+                    <div class="col-md-4 mb-4">
+                        <div class="text-center">
+                            <div class="developer-avatar mx-auto mb-3">
+                                <img src="images/desarrolladores/erick-pedroza.jpg" 
+                                     alt="Erick Pedroza" class="rounded-circle img-fluid">
+                            </div>
+                            <h4 class="fw-bold">Erick Pedroza</h4>
+                            <p class="text-muted mb-2">Líder del Proyecto & FullStack Developer</p>
+                            <p class="small text-custom-secondary">
+                                Responsable de la arquitectura del sistema, integración de APIs y coordinación del equipo de desarrollo.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Desarrollador 2 -->
+                    <div class="col-md-4 mb-4">
+                        <div class="text-center">
+                            <div class="developer-avatar mx-auto mb-3">
+                                <img src="images/desarrolladores/giselle-rivas.jpg" 
+                                     alt="Giselle Rivas" class="rounded-circle img-fluid">
+                            </div>
+                            <h4 class="fw-bold">Giselle Rivas</h4>
+                            <p class="text-muted mb-2">Desarrolladora Frontend & UI/UX Designer</p>
+                            <p class="small text-custom-secondary">
+                                Especialista en experiencia de usuario, diseño de interfaces y desarrollo frontend con tecnologías modernas.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Desarrollador 3 -->
+                    <div class="col-md-4 mb-4">
+                        <div class="text-center">
+                            <div class="developer-avatar mx-auto mb-3">
+                                <img src="images/desarrolladores/juan-diaz.jpg" 
+                                     alt="Juan Diaz" class="rounded-circle img-fluid">
+                            </div>
+                            <h4 class="fw-bold">Juan Diaz</h4>
+                            <p class="text-muted mb-2">Asistente de Desarrollo & QA Tester</p>
+                            <p class="small text-custom-secondary">
+                                Encargado de testing de calidad, documentación técnica y soporte en el desarrollo de funcionalidades.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer py-4 text-center">
+        <div class="container">
+            <p class="mb-2">&copy; 2025 TucuGaming Hardware. Todos los derechos reservados.</p>
+            <p class="small text-custom-muted mb-0">
+                Especialistas en componentes gaming y hardware de alta performance.
+            </p>
+        </div>
+    </footer>
+
+    <!-- MODALES DEL SISTEMA  -->
+
+    <!-- Modal de Inicio de Sesión (Login) -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 shadow">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="loginModalLabel"><i class="bi bi-person-circle"></i> Iniciar Sesión</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div id="loginAlert" class="alert alert-danger d-none" role="alert"></div>
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="usernameInput" class="form-label">Nombre de Usuario</label>
+                            <input type="text" class="form-control rounded-pill" id="usernameInput" placeholder="Ingresa tu usuario" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="passwordInput" class="form-label">Contraseña</label>
+                            <input type="password" class="form-control rounded-pill" id="passwordInput" placeholder="Ingresa tu contraseña" required>
+                        </div>
+                    </form>
+                    <div class="text-center mt-3">
+                        <p class="text-custom-secondary">¿No tienes cuenta? 
+                            <a href="#" class="text-primary text-decoration-none fw-semibold" data-bs-toggle="modal" data-bs-target="#registerModal" data-bs-dismiss="modal">
+                                Regístrate aquí
+                            </a>
+                        </p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-primary rounded-pill" onclick="handleLogin()">Acceder</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--  Modal de Registro -->
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 shadow">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="registerModalLabel"><i class="bi bi-person-plus-fill"></i> Crear Cuenta</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div id="registerAlert" class="alert alert-danger d-none" role="alert"></div>
+                    <form id="registerForm">
+                        <div class="mb-3">
+                            <label for="registerUsername" class="form-label">Nombre de Usuario</label>
+                            <input type="text" class="form-control rounded-pill" id="registerUsername" placeholder="Crea tu nombre de usuario" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="registerEmail" class="form-label">Correo Electrónico</label>
+                            <input type="email" class="form-control rounded-pill" id="registerEmail" 
+                                   placeholder="tu@email.com" required 
+                                   pattern="[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*"
+                                   title="Por favor ingresa un correo electrónico válido">
+                        </div>
+                        <div class="mb-3">
+                            <label for="registerPassword" class="form-label">Contraseña</label>
+                            <input type="password" class="form-control rounded-pill" id="registerPassword" placeholder="Mínimo 6 caracteres" required>
+                            <div class="form-text">La contraseña debe tener al menos 6 caracteres.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="registerConfirmPassword" class="form-label">Confirmar Contraseña</label>
+                            <input type="password" class="form-control rounded-pill" id="registerConfirmPassword" placeholder="Repite tu contraseña" required>
+                        </div>
+                    </form>
+                    <div class="text-center mt-3">
+                        <p class="text-custom-secondary">¿Ya tienes cuenta? 
+                            <a href="#" class="text-primary text-decoration-none fw-semibold" data-bs-toggle="modal" data-bs-target="#loginModal" data-bs-dismiss="modal">
+                                Inicia sesión aquí
+                            </a>
+                        </p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-success rounded-pill" onclick="handleRegistration()">Registrarse</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--  Modal de "Regístrate para Comprar" -->
+    <div class="modal fade" id="registerPromptModal" tabindex="-1" aria-labelledby="registerPromptModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 shadow">
+                <div class="modal-header bg-warning text-dark">
+                    <h5 class="modal-title" id="registerPromptModalLabel"><i class="bi bi-exclamation-triangle-fill"></i> Acceso Requerido</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body p-4 text-center">
+                    <div class="mb-4">
+                        <i class="bi bi-cart-x display-1 text-warning"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">¡Necesitas una cuenta!</h4>
+                    <p class="text-custom-secondary mb-4">
+                        Para agregar productos al carrito y realizar compras en TucuGaming, debes tener una cuenta registrada.
+                    </p>
+                    <div class="d-grid gap-2">
+                        <button type="button" class="btn btn-primary btn-lg rounded-pill" data-bs-toggle="modal" data-bs-target="#registerModal" data-bs-dismiss="modal">
+                            <i class="bi bi-person-plus-fill"></i> Crear Cuenta
+                        </button>
+                        <button type="button" class="btn btn-outline-primary rounded-pill" data-bs-toggle="modal" data-bs-target="#loginModal" data-bs-dismiss="modal">
+                            <i class="bi bi-person-fill"></i> Ya tengo cuenta
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--  Modal del Carrito de Compras  -->
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content rounded-4 shadow">
+                <div class="modal-header bg-warning text-dark">
+                    <h5 class="modal-title" id="cartModalLabel"><i class="bi bi-cart-check-fill"></i> Tu Carrito de Compras</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body cart-modal-body">
+                    <!-- Contenido del carrito se renderiza aquí -->
+                    <div id="cartContent">
+                        <p class="text-center text-muted cart-empty-message">El carrito está vacío.</p>
+                    </div>
+                </div>
+                <div class="modal-footer d-flex justify-content-between">
+                    <button type="button" class="btn btn-danger rounded-pill" onclick="clearCart()">
+                        <i class="bi bi-trash-fill"></i> Vaciar Carrito
+                    </button>
+                    <div class="text-end">
+                        <p class="fw-bold mb-1">Total: <span id="cartTotalDisplay" class="text-primary fs-5">$0.00</span></p>
+                        <button type="button" class="btn btn-success rounded-pill" onclick="showPaymentModal()" disabled>
+                            <i class="bi bi-bag-check-fill"></i> Finalizar Compra
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--  Modal de Pago -->
+    <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 shadow">
+                <div class="modal-header bg-info text-white">
+                    <h5 class="modal-title" id="paymentModalLabel"><i class="bi bi-credit-card-fill"></i> Finalizar Compra</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <!-- Resumen del pedido -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0"><i class="bi bi-receipt"></i> Resumen de tu pedido</h6>
+                        </div>
+                        <div class="card-body">
+                            <div id="paymentSummary">
+                                <!-- El resumen se llenará con JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Métodos de pago -->
+                    <h6 class="mb-3">Selecciona método de pago:</h6>
+                    
+                    <div class="mb-3">
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="radio" name="paymentMethod" id="creditCard" value="card" checked>
+                            <label class="form-check-label fw-semibold" for="creditCard">
+                                <i class="bi bi-credit-card"></i> Tarjeta de Crédito/Débito
+                            </label>
+                        </div>
+                        
+                        <!-- Campos para tarjeta -->
+                        <div id="cardFields">
+                            <div class="mb-3">
+                                <label for="cardNumber" class="form-label">Número de tarjeta</label>
+                                <input type="text" class="form-control rounded-pill" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="expiryDate" class="form-label">Fecha de expiración</label>
+                                        <input type="text" class="form-control rounded-pill" id="expiryDate" placeholder="MM/AA" maxlength="5">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="cvv" class="form-label">CVV</label>
+                                        <input type="text" class="form-control rounded-pill" id="cvv" placeholder="123" maxlength="3">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="paymentMethod" id="bankTransfer" value="transfer">
+                            <label class="form-check-label fw-semibold" for="bankTransfer">
+                                <i class="bi bi-bank"></i> Transferencia Bancaria
+                            </label>
+                        </div>
+                        
+                        <!-- Campos para transferencia -->
+                        <div id="transferFields" class="mt-3" style="display: none;">
+                            <div class="mb-3">
+                                <label for="accountNumber" class="form-label">Número de cuenta</label>
+                                <input type="text" class="form-control rounded-pill" id="accountNumber" placeholder="Ingresa tu número de cuenta">
+                            </div>
+                            <div class="alert alert-info">
+                                <small>
+                                    <i class="bi bi-info-circle"></i> 
+                                    Una vez realizada la transferencia, envía el comprobante a pagos@tucugaming.com
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Información de contacto -->
+                    <div class="card">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0"><i class="bi bi-truck"></i> Información de envío</h6>
+                        </div>
+                        <div class="card-body">
+                            <p class="small text-custom-secondary mb-0">
+                                Los productos serán enviados a la dirección registrada en tu cuenta. 
+                                <a href="#" class="text-primary text-decoration-none">Actualizar dirección</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-success rounded-pill" onclick="processPayment()">
+                        <i class="bi bi-lock-fill"></i> Confirmar Pago
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--  Modal de Confirmación de Compra Exitosa -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 shadow">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="successModalLabel"><i class="bi bi-check-circle-fill"></i> ¡Compra Exitosa!</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body p-4 text-center">
+                    <div class="mb-4">
+                        <i class="bi bi-bag-check display-1 text-success"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3 text-success">¡Gracias por tu compra!</h4>
+                    <p class="text-custom-secondary mb-4">
+                        Tu pedido ha sido procesado exitosamente. Todos los detalles de tu compra serán enviados a tu email registrado.
+                        <br><br>
+                        <strong>Número de orden:</strong> <span id="orderNumber" class="text-primary">TG-${Date.now()}</span>
+                    </p>
+                    <div class="alert alert-info">
+                        <small>
+                            <i class="bi bi-info-circle"></i> 
+                            Recibirás un email de confirmación con todos los detalles de tu pedido y información de envío.
+                        </small>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-success rounded-pill px-4" data-bs-dismiss="modal">
+                        <i class="bi bi-house-fill"></i> Volver al Inicio
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS y dependencias -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <!-- Lógica de JavaScript -->
+    <script src="script.js"></script>
+
+    <!-- Script para los botones de navegación rápida -->
+    <script>
+        // Funcionalidad para los botones de navegación rápida
+        document.addEventListener('DOMContentLoaded', function() {
+            const scrollTopBtn = document.getElementById('scrollTopBtn');
+            const scrollBottomBtn = document.getElementById('scrollBottomBtn');
+            
+            // Ir al inicio de la página
+            scrollTopBtn.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Ir al final de la página
+            scrollBottomBtn.addEventListener('click', function() {
+                window.scrollTo({
+                    top: document.body.scrollHeight,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Actualizar estilos según el tema
+            function updateScrollButtonsTheme() {
+                const isDarkMode = document.body.classList.contains('dark-mode');
+                const scrollButtons = document.querySelectorAll('.scroll-btn');
+                
+                scrollButtons.forEach(btn => {
+                    if (isDarkMode) {
+                        btn.classList.add('dark-mode');
+                        btn.classList.remove('light-mode');
+                    } else {
+                        btn.classList.add('light-mode');
+                        btn.classList.remove('dark-mode');
+                    }
+                });
+            }
+            
+            // Observar cambios en el tema
+            const themeToggle = document.getElementById('themeToggle');
+            if (themeToggle) {
+                themeToggle.addEventListener('click', function() {
+                    setTimeout(updateScrollButtonsTheme, 100);
+                });
+            }
+            
+            // Inicializar tema de los botones
+            updateScrollButtonsTheme();
+
+            // Manejar cambio de métodos de pago
+            const paymentMethods = document.querySelectorAll('input[name="paymentMethod"]');
+            paymentMethods.forEach(method => {
+                method.addEventListener('change', function() {
+                    const cardFields = document.getElementById('cardFields');
+                    const transferFields = document.getElementById('transferFields');
+                    
+                    if (this.value === 'card') {
+                        cardFields.style.display = 'block';
+                        transferFields.style.display = 'none';
+                    } else {
+                        cardFields.style.display = 'none';
+                        transferFields.style.display = 'block';
+                    }
+                });
+            });
+
+            // Formatear número de tarjeta
+            const cardNumber = document.getElementById('cardNumber');
+            if (cardNumber) {
+                cardNumber.addEventListener('input', function() {
+                    let value = this.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+                    let formattedValue = '';
+                    
+                    for (let i = 0; i < value.length; i++) {
+                        if (i > 0 && i % 4 === 0) {
+                            formattedValue += ' ';
+                        }
+                        formattedValue += value[i];
+                    }
+                    
+                    this.value = formattedValue;
+                });
+            }
+
+            // Formatear fecha de expiración
+            const expiryDate = document.getElementById('expiryDate');
+            if (expiryDate) {
+                expiryDate.addEventListener('input', function() {
+                    let value = this.value.replace(/\D/g, '');
+                    if (value.length >= 2) {
+                        this.value = value.substring(0, 2) + '/' + value.substring(2, 4);
+                    }
+                });
+            }
+
+            // Actualizar el carrito cuando se abre el modal
+            document.getElementById('cartModal').addEventListener('show.bs.modal', function() {
+                updateCartTheme();
+            });
+
+            // Función para actualizar el tema del carrito
+            function updateCartTheme() {
+                const isDarkMode = document.body.classList.contains('dark-mode');
+                const cartModalBody = document.querySelector('.cart-modal-body');
+                const cartItems = document.querySelectorAll('.cart-item');
+                const emptyMessage = document.querySelector('.cart-empty-message');
+                
+                if (isDarkMode) {
+                    if (cartModalBody) cartModalBody.style.backgroundColor = '#1F2937';
+                    if (emptyMessage) emptyMessage.style.color = '#9CA3AF';
+                    
+                    cartItems.forEach(item => {
+                        item.style.backgroundColor = '#374151';
+                        item.style.color = '#FFFFFF';
+                        item.style.borderColor = '#4B5563';
+                    });
+                } else {
+                    if (cartModalBody) cartModalBody.style.backgroundColor = '';
+                    if (emptyMessage) emptyMessage.style.color = '';
+                    
+                    cartItems.forEach(item => {
+                        item.style.backgroundColor = '';
+                        item.style.color = '';
+                        item.style.borderColor = '';
+                    });
+                }
+            }
+
+            // Observar cambios en el tema para actualizar el carrito
+            if (themeToggle) {
+                themeToggle.addEventListener('click', function() {
+                    setTimeout(updateCartTheme, 100);
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
